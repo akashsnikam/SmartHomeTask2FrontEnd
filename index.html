@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Home Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<h1>🏠 Smart Home Dashboard</h1>
+
+<!-- DEVICE SECTION -->
+<h2>Devices</h2>
+<div id="deviceContainer"></div>
+
+<hr>
+
+<h2>Add Device</h2>
+
+<div class="rule-box">
+
+    <input id="deviceId" placeholder="Device ID">
+
+    <input id="deviceName"
+           placeholder="Device Name">
+
+    <select id="deviceType">
+        <option value="light">Light</option>
+        <option value="fan">Fan</option>
+        <option value="sensor">Sensor</option>
+        <option value="ac">AC</option>
+    </select>
+
+    <br><br>
+
+    <input id="deviceRoom"
+           placeholder="Room">
+
+    <select id="deviceState">
+        <option value="off">OFF</option>
+        <option value="on">ON</option>
+        <option value="false">Motion False</option>
+        <option value="true">Motion True</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="addDevice()">
+        ➕ Add Device
+    </button>
+
+</div>
+
+<hr>
+
+<!-- RULE SECTION -->
+<h2>Create Automation Rule</h2>
+
+<div class="rule-box">
+
+    <input id="triggerDevice" placeholder="Trigger Device ID">
+    <input id="triggerKey" placeholder="Trigger Key (e.g. motion)">
+    <input id="triggerValue" placeholder="Trigger Value (true/false)">
+
+    <br><br>
+
+    <input id="actionDevice" placeholder="Action Device ID">
+    <input id="actionKey" placeholder="Action Key (e.g. power)">
+    <input id="actionValue" placeholder="Action Value (on/off)">
+
+    <input type="range"
+       min="0"
+       max="100"
+       value="50"
+       onchange="setBrightness('${device.id}', this.value)">
+
+    <br><br>
+
+    <button onclick="addRule()">➕ Add Rule</button>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
